@@ -82,3 +82,106 @@ h1, h2, h3, h4, h5, h6 {
     pointer-events: none;
     background: radial-gradient(circle at center, #111a22 0%, #0b0c10 100%);
 }
+/* Splash Screen */
+
+#splash-screen{
+    position:fixed;
+    inset:0;
+
+    background:
+    linear-gradient(
+        135deg,
+        #f8fafc,
+        #eef2ff,
+        #ecfeff
+    );
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    z-index:999999;
+
+    animation:
+    splashFade 1s ease 3s forwards;
+}
+
+.splash-content{
+    text-align:center;
+}
+
+.brain-logo{
+    font-size:90px;
+
+    animation:
+    logoZoom 1.5s ease;
+}
+
+.splash-title{
+    font-size:60px;
+    font-weight:900;
+    margin-top:10px;
+
+    color:#0f172a;
+}
+
+.splash-title span{
+    color:#4f46e5;
+}
+
+.loading-bar{
+    width:260px;
+    height:8px;
+
+    background:#e2e8f0;
+
+    border-radius:20px;
+
+    margin:20px auto;
+    overflow:hidden;
+}
+
+.loading-fill{
+    width:0%;
+
+    height:100%;
+
+    background:
+    linear-gradient(
+        90deg,
+        #4f46e5,
+        #06b6d4
+    );
+
+    animation:
+    loadBar 2.5s linear forwards;
+}
+
+@keyframes logoZoom{
+    0%{
+        transform:scale(.3);
+        opacity:0;
+    }
+
+    100%{
+        transform:scale(1);
+        opacity:1;
+    }
+}
+
+@keyframes loadBar{
+    from{
+        width:0;
+    }
+
+    to{
+        width:100%;
+    }
+}
+
+@keyframes splashFade{
+    to{
+        opacity:0;
+        visibility:hidden;
+    }
+}

@@ -4,50 +4,132 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Register - SentimentIQ</title>
+
   <link rel="stylesheet" href="/static/css/style.css">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧠</text></svg>">
+  <link rel="stylesheet" href="/static/css/auth.css">
+
+  <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧠</text></svg>">
 </head>
+
 <body>
+
   <div class="auth-page">
+
     <div class="glass auth-card animate-in">
+
       <div class="auth-logo">
         <h1>🧠 Sentiment<span>IQ</span></h1>
         <p>Start Analysing Public Opinion</p>
       </div>
+
       <form id="registerForm" class="auth-form">
+
         <div class="form-group">
-          <label for="username" class="form-label">Username</label>
-          <input type="text" id="username" class="form-control" placeholder="Choose a username" required minlength="3">
+          <label for="username" class="form-label">
+            Username
+          </label>
+
+          <input
+            type="text"
+            id="username"
+            class="form-control"
+            placeholder="Choose a username"
+            required
+            minlength="3">
         </div>
+
         <div class="form-group">
-          <label for="email" class="form-label">Email Address</label>
-          <input type="email" id="email" class="form-control" placeholder="Enter your email" required>
+          <label for="email" class="form-label">
+            Email Address
+          </label>
+
+          <input
+            type="email"
+            id="email"
+            class="form-control"
+            placeholder="Enter your email"
+            required>
         </div>
+
         <div class="form-group">
-          <label for="password" class="form-label">Password</label>
-          <input type="password" id="password" class="form-control" placeholder="Create a password (min 6 chars)" required minlength="6">
+          <label for="password" class="form-label">
+            Password
+          </label>
+
+          <input
+            type="password"
+            id="password"
+            class="form-control"
+            placeholder="Create a password (min 6 chars)"
+            required
+            minlength="6">
         </div>
-        <button type="submit" class="btn btn-primary btn-full btn-lg" id="submitBtn">
+
+        <button
+          type="submit"
+          class="btn btn-primary btn-full btn-lg"
+          id="submitBtn">
+
           <span>Create Account</span>
-          <div class="spinner spinner-sm hidden" id="btnSpinner"></div>
+
+          <div
+            class="spinner spinner-sm hidden"
+            id="btnSpinner">
+          </div>
+
         </button>
+
       </form>
-      <div class="auth-divider">
-        <p>Already have an account? <a href="/login">Sign in here</a></p>
+
+      <!-- Google Signup -->
+
+      <div class="social-divider">
+        <span>or continue with</span>
       </div>
+
+      <div class="social-login">
+
+        <a href="/google-login"
+           class="social-btn google-btn">
+
+          <img
+            src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/google/google-original.svg"
+            width="22"
+            alt="Google">
+
+          Sign Up with Google
+
+        </a>
+
+      </div>
+
+      <div class="auth-divider">
+        <p>
+          Already have an account?
+          <a href="/login">Sign in here</a>
+        </p>
+      </div>
+
     </div>
+
   </div>
 
   <div class="toast-container" id="toastContainer"></div>
 
   <script src="/static/js/auth.js"></script>
+
   <script>
     document.addEventListener('DOMContentLoaded', () => {
+
       if (localStorage.getItem('access_token')) {
         window.location.href = '/dashboard';
       }
+
       initRegister();
+
     });
   </script>
+
 </body>
 </html>

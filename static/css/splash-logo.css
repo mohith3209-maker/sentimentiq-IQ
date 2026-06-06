@@ -1,0 +1,49 @@
+.infinity-logo{
+    position:relative;
+    width:220px;
+    height:120px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    animation:logoFloat 2s ease-in-out infinite;
+}
+
+.loop{
+    position:absolute;
+    width:90px;
+    height:90px;
+    border:18px solid;
+    border-radius:50%;
+}
+
+.left-loop{
+    left:35px;
+    border-color:#7c3aed transparent #7c3aed #7c3aed;
+    transform:rotate(45deg);
+}
+
+.right-loop{
+    right:35px;
+    border-color:#3b82f6 #3b82f6 #3b82f6 transparent;
+    transform:rotate(45deg);
+}
+
+.infinity-logo::after{
+    content:'';
+    position:absolute;
+    width:240px;
+    height:120px;
+    background:radial-gradient(circle,
+        rgba(99,102,241,.3),
+        transparent 70%);
+    filter:blur(20px);
+}
+
+@keyframes logoFloat{
+    0%,100%{
+        transform:translateY(0);
+    }
+    50%{
+        transform:translateY(-10px);
+    }
+}

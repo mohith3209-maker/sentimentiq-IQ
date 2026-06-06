@@ -20,6 +20,27 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
 </head>
 <body>
+    <div id="splash-screen">
+
+    <div class="splash-content">
+
+        <div class="brain-logo">
+            🧠
+        </div>
+
+        <h1 class="splash-title">
+            Sentiment<span>IQ</span>
+        </h1>
+
+        <div class="loading-bar">
+            <div class="loading-fill"></div>
+        </div>
+
+        <p>Analyzing Public Intelligence...</p>
+
+    </div>
+
+</div>
 
     <!-- Animated Particles Background -->
     <div id="particles-js" class="background-animation"></div>
@@ -174,5 +195,24 @@
     <script src="script.js"></script>
     <script src="charts.js"></script>
     <script src="chatbot.js"></script>
+<script>
+window.addEventListener('load', () => {
+
+    setTimeout(() => {
+
+        const splash =
+        document.getElementById(
+            'splash-screen'
+        );
+
+        if(splash){
+            splash.style.display = 'none';
+        }
+
+    }, 4000);
+
+});
+</script>
+
 </body>
 </html>

@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SentimentIQ</title>
+
+<link rel="stylesheet" href="/static/css/style.css">
+
+<style>
+body{
+    margin:0;
+    font-family:Inter,sans-serif;
+    background:linear-gradient(135deg,#f5f7ff,#edf6ff);
+    min-height:100vh;
+}
+
+.landing-hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:40px 8%;
+}
+
+.hero-container{
+    max-width:1300px;
+    width:100%;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:60px;
+    align-items:center;
+}
+
+.hero-pill{
+    display:inline-block;
+    padding:12px 20px;
+    border-radius:999px;
+    background:#eef2ff;
+    color:#4f46e5;
+    font-weight:700;
+    margin-bottom:25px;
+}
+
+.landing-left h1{
+    font-size:5rem;
+    line-height:1;
+    margin:0;
+    color:#0f172a;
+}
+
+.landing-left h1 span{
+    display:block;
+    background:linear-gradient(90deg,#4f46e5,#0ea5e9);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.landing-left p{
+    font-size:1.2rem;
+    color:#475569;
+    margin-top:25px;
+    max-width:600px;
+    line-height:1.7;
+}
+
+.hero-actions{
+    display:flex;
+    gap:16px;
+    margin-top:35px;
+}
+
+.btn{
+    padding:16px 28px;
+    border-radius:16px;
+    text-decoration:none;
+    font-weight:700;
+}
+
+.btn-primary{
+    background:linear-gradient(135deg,#4f46e5,#06b6d4);
+    color:white;
+}
+
+.btn-outline{
+    border:1px solid #dbe2ea;
+    background:white;
+    color:#111827;
+}
+
+.mini-features{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+    margin-top:40px;
+}
+
+.mini-features div{
+    background:white;
+    padding:20px;
+    border-radius:18px;
+    box-shadow:0 8px 25px rgba(0,0,0,.05);
+}
+
+.mini-features b{
+    display:block;
+    margin-top:5px;
+}
+
+.mini-features span{
+    color:#64748b;
+    font-size:.9rem;
+}
+
+.landing-preview{
+    background:white;
+    border-radius:30px;
+    padding:30px;
+    box-shadow:0 25px 60px rgba(0,0,0,.08);
+}
+
+.preview-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+.badge{
+    background:#dcfce7;
+    color:#16a34a;
+    padding:8px 14px;
+    border-radius:999px;
+    font-weight:700;
+}
+
+.preview-kpis{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+}
+
+.preview-card{
+    background:#f8fafc;
+    border-radius:20px;
+    padding:20px;
+    text-align:center;
+}
+
+.preview-card h2{
+    margin:10px 0 5px;
+    font-size:2rem;
+}
+
+.preview-card p{
+    margin:0;
+    color:#64748b;
+}
+
+.positive h2{
+    color:#16a34a;
+}
+
+.negative h2{
+    color:#ef4444;
+}
+
+.neutral h2{
+    color:#64748b;
+}
+
+.virality h2{
+    color:#f59e0b;
+}
+
+.preview-grid{
+    display:grid;
+    grid-template-columns:2fr 1fr;
+    gap:18px;
+    margin-top:20px;
+}
+
+.preview-chart,
+.preview-keywords{
+    background:#f8fafc;
+    border-radius:20px;
+    padding:18px;
+}
+
+.preview-title{
+    font-weight:700;
+    margin-bottom:15px;
+}
+
+.fake-chart{
+    height:170px;
+    display:flex;
+    gap:12px;
+    align-items:flex-end;
+}
+
+.fake-chart span{
+    flex:1;
+    background:linear-gradient(180deg,#4f46e5,#06b6d4);
+    border-radius:999px 999px 0 0;
+}
+
+.keyword-demo{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+    align-items:center;
+    justify-content:center;
+    height:170px;
+}
+
+.keyword-demo b{
+    color:#4f46e5;
+    font-size:2rem;
+}
+
+.keyword-demo span{
+    color:#0284c7;
+    font-weight:600;
+}
+
+.preview-insights{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+    margin-top:20px;
+}
+
+.preview-insights div{
+    background:#f8fafc;
+    padding:18px;
+    border-radius:18px;
+}
+
+@media(max-width:1000px){
+    .hero-container{
+        grid-template-columns:1fr;
+    }
+
+    .landing-left h1{
+        font-size:3.5rem;
+    }
+
+    .preview-kpis{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .mini-features{
+        grid-template-columns:1fr;
+    }
+}
+</style>
+
+</head>
+<body>
+
+<section class="landing-hero">
+
+<div class="hero-container">
+
+<div class="landing-left">
+
+<div class="hero-pill">
+✦ AI-Powered Sentiment Intelligence
+</div>
+
+<h1>
+Understand Public Opinion.
+<span>Drive Better Decisions.</span>
+</h1>
+
+<p>
+SentimentIQ analyzes real-time news and public mood to show sentiment,
+virality, keywords, trends and AI-generated insights in one clean dashboard.
+</p>
+
+<div class="hero-actions">
+<a href="/register" class="btn btn-primary">
+Get Started Free →
+</a>
+
+<a href="/login" class="btn btn-outline">
+Login
+</a>
+</div>
+
+<div class="mini-features">
+<div>
+⚡ <b>Real-Time</b>
+<span>Live data</span>
+</div>
+
+<div>
+🎯 <b>Accurate</b>
+<span>AI insights</span>
+</div>
+
+<div>
+🛡️ <b>Reliable</b>
+<span>Clean analysis</span>
+</div>
+</div>
+
+</div>
+
+<div class="landing-preview">
+
+<div class="preview-top">
+<h3>Dashboard Overview</h3>
+<span class="badge">● Live</span>
+</div>
+
+<div class="preview-kpis">
+
+<div class="preview-card positive">
+<span>😊</span>
+<h2>68%</h2>
+<p>POSITIVE</p>
+</div>
+
+<div class="preview-card negative">
+<span>😡</span>
+<h2>14%</h2>
+<p>NEGATIVE</p>
+</div>
+
+<div class="preview-card neutral">
+<span>😐</span>
+<h2>18%</h2>
+<p>NEUTRAL</p>
+</div>
+
+<div class="preview-card virality">
+<span>🔥</span>
+<h2>82</h2>
+<p>VIRALITY</p>
+</div>
+
+</div>
+
+<div class="preview-grid">
+
+<div class="preview-chart">
+<div class="preview-title">Public Mood Trend</div>
+
+<div class="fake-chart">
+<span style="height:42%"></span>
+<span style="height:55%"></span>
+<span style="height:68%"></span>
+<span style="height:62%"></span>
+<span style="height:78%"></span>
+<span style="height:72%"></span>
+<span style="height:88%"></span>
+</div>
+</div>
+
+<div class="preview-keywords">
+<div class="preview-title">Top Keywords</div>
+
+<div class="keyword-demo">
+<b>innovation</b>
+<span>technology</span>
+<span>market</span>
+<b>AI</b>
+<span>growth</span>
+</div>
+
+</div>
+
+</div>
+
+<div class="preview-insights">
+<div>💡 Positive sentiment is higher than negative.</div>
+<div>🚀 Virality is increasing across news sources.</div>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+</body>
+</html>

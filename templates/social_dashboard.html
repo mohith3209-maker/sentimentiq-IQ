@@ -43,6 +43,36 @@
         <!-- Filled dynamically -->
       </div>
     </aside>
+    <!-- AI Product Assistant -->
+<div id="aiChatbot" class="ai-chatbot">
+    <div class="ai-chat-header">
+        🤖 Product AI Assistant
+        <span onclick="toggleChatbot()" style="cursor:pointer;">✖</span>
+    </div>
+
+    <div id="aiChatMessages" class="ai-chat-messages">
+        <div class="bot-message">
+            Hello! Ask me about any product, brand, influencer or social media trend.
+        </div>
+    </div>
+
+    <div class="ai-chat-input">
+        <input
+            type="text"
+            id="aiChatInput"
+            placeholder="Analyze iPhone 16..."
+            onkeypress="handleChatEnter(event)"
+        >
+        <button onclick="sendAIMessage()">Send</button>
+    </div>
+</div>
+
+<!-- Floating Button -->
+<button id="chatbotToggleBtn"
+        class="chatbot-toggle"
+        onclick="toggleChatbot()">
+    🤖
+</button>
 
     <!-- Main Content -->
     <main class="main-content">

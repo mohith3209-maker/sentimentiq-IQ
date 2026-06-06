@@ -3,261 +3,523 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>Dashboard - SentimentIQ</title>
+
   <link rel="stylesheet" href="/static/css/style.css">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧠</text></svg>">
-  <!-- Chart.js -->
+  <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧠</text></svg>">
+
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
+
 <body>
-  <!-- Navbar -->
-  <nav class="navbar">
-    <a href="/dashboard" class="navbar-brand">
-      <div class="brand-dot"></div>
-      🧠 Sentiment<span>IQ</span>
-    </a>
-    <div class="navbar-nav">
-      <span class="username-badge" id="usernameBadge">User</span>
-      <button class="btn btn-outline" onclick="logout()">Logout</button>
+
+<div id="splash-screen">
+  <div class="splash-content">
+    <div class="infinity-logo">
+      <div class="loop left-loop"></div>
+      <div class="loop right-loop"></div>
     </div>
-  </nav>
 
-  <!-- Dashboard Container -->
-  <div class="dashboard-layout">
-    <!-- Sidebar -->
-    <aside class="sidebar">
-      <div class="sidebar-section-label">Intelligence</div>
-      <a href="/dashboard" class="sidebar-link active">
-        <span class="s-icon">📊</span> Dashboard
-      </a>
-      <a href="/compare" class="sidebar-link">
-        <span class="s-icon">⚔️</span> Battle Mode
-      </a>
-      <div class="sidebar-section-label">Social Analytics</div>
-      <a href="/connect" class="sidebar-link">
-        <span class="s-icon">🔗</span> Connect Account
-      </a>
-      <a href="/social-dashboard" class="sidebar-link">
-        <span class="s-icon">📈</span> Social Dashboard
-      </a>
-      <div class="sidebar-section-label">Recent Analyzed</div>
-      <div id="recentSidebarList" class="flex flex-col gap-2" style="padding: 4px 12px;">
-        <!-- Filled dynamically -->
-      </div>
-    </aside>
-
-    <!-- Main Content -->
-    <main class="main-content">
-      <!-- Search & Analyze Hero -->
-      <section class="search-hero animate-in">
-        <h2>Explore the Internet's Mood</h2>
-        <p>Analyze public sentiment, emotional trends, virality and keywords on any topic instantly.</p>
-        <div class="search-box">
-          <input type="text" id="topicSearchInput" class="form-control" placeholder="Search a topic (e.g. ChatGPT, iPhone 16, CSK)...">
-          <button class="btn btn-primary btn-lg" id="analyzeBtn" onclick="performAnalysis()">
-            <span>Analyze</span>
-            <div class="spinner spinner-sm hidden" id="analyzeSpinner"></div>
-          </button>
-        </div>
-        <div class="trending-pills" id="trendingPills">
-          <!-- Populated dynamically -->
-        </div>
-      </section>
-
-      <!-- Analysis Results Area -->
-      <div id="resultsArea" class="hidden">
-        <!-- Topic Title Header -->
-        <div class="section-header mt-4 mb-4">
-          <h2 id="analyzedTopicTitle" style="font-family: 'Outfit', sans-serif; font-size: 1.8rem;">Topic Analysis</h2>
-          <span class="badge badge-positive" id="dominantMoodBadge">😊 Positive</span>
-        </div>
-
-        <!-- KPI Grid -->
-        <div class="kpi-grid mb-4">
-          <!-- Positive % -->
-          <div class="glass kpi-card positive animate-in" style="animation-delay: 0.1s;">
-            <div class="kpi-icon">😊</div>
-            <div class="kpi-value" id="kpiPositive">--%</div>
-            <div class="kpi-label">Positive</div>
-          </div>
-          <!-- Negative % -->
-          <div class="glass kpi-card negative animate-in" style="animation-delay: 0.2s;">
-            <div class="kpi-icon">😡</div>
-            <div class="kpi-value" id="kpiNegative">--%</div>
-            <div class="kpi-label">Negative</div>
-          </div>
-          <!-- Neutral % -->
-          <div class="glass kpi-card neutral animate-in" style="animation-delay: 0.3s;">
-            <div class="kpi-icon">😐</div>
-            <div class="kpi-value" id="kpiNeutral">--%</div>
-            <div class="kpi-label">Neutral</div>
-          </div>
-          <!-- Virality Score -->
-          <div class="glass kpi-card virality animate-in" style="animation-delay: 0.4s;">
-            <div class="kpi-icon">🔥</div>
-            <div class="kpi-value" id="kpiVirality">--</div>
-            <div class="kpi-label">Virality Score</div>
-          </div>
-          <!-- Engagement Rate -->
-          <div class="glass kpi-card engagement animate-in" style="animation-delay: 0.5s;">
-            <div class="kpi-icon">⚡</div>
-            <div class="kpi-value" id="kpiEngagement">--%</div>
-            <div class="kpi-label">Engagement</div>
-          </div>
-          <!-- Total Comments -->
-          <div class="glass kpi-card total animate-in" style="animation-delay: 0.6s;">
-            <div class="kpi-icon">💬</div>
-            <div class="kpi-value" id="kpiTotal">--</div>
-            <div class="kpi-label">Total Posts</div>
-          </div>
-        </div>
-
-        <!-- First Row: Mood Meter & Virality Score -->
-        <div class="chart-row">
-          <!-- Mood Meter -->
-          <div class="glass section-card flex flex-col items-center">
-            <div class="section-header w-full">
-              <div class="section-title"><span class="icon">😊</span> Internet Mood Meter™</div>
-            </div>
-            <div class="mood-meter">
-              <div class="mood-ring">
-                <svg width="160" height="160" viewBox="0 0 160 160">
-                  <circle class="mood-ring-track" cx="80" cy="80" r="70"></circle>
-                  <circle class="mood-ring-fill" id="moodRingFill" cx="80" cy="80" r="70" stroke-dasharray="440" stroke-dashoffset="440" stroke="var(--primary)"></circle>
-                </svg>
-                <div class="mood-center">
-                  <div class="mood-emoji" id="moodMeterEmoji">😐</div>
-                  <div class="mood-pct" id="moodMeterPct">0%</div>
-                  <div class="mood-label" id="moodMeterLabel">Neutral</div>
-                </div>
-              </div>
-              <div class="mood-emotions" id="moodEmotionsList">
-                <!-- Mini emotion pills dynamically added -->
-              </div>
-            </div>
-          </div>
-
-          <!-- Virality Score Section -->
-          <div class="glass section-card flex flex-col items-center justify-between">
-            <div class="section-header w-full">
-              <div class="section-title"><span class="icon">🔥</span> Virality Score™</div>
-            </div>
-            <div class="virality-badge w-full">
-              <div class="virality-score-ring">
-                <div class="v-score-value">
-                  <span id="viralityNumber">--</span>
-                  <span class="v-label">/100</span>
-                </div>
-              </div>
-              <div class="virality-title" id="viralityStatement">Moderate Virality Trend</div>
-              <div class="virality-bar">
-                <div class="virality-bar-fill" id="viralityBarFill" style="width: 0%;"></div>
-              </div>
-              <div class="virality-trend" id="viralityTrendDesc">Trending slightly above normal community activity.</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Second Row: Sentiment Pie & Timeline Chart -->
-        <div class="chart-row">
-          <div class="glass section-card">
-            <div class="section-header">
-              <div class="section-title"><span class="icon">📊</span> Sentiment Breakdown</div>
-            </div>
-            <div class="chart-container">
-              <canvas id="sentimentPieChart"></canvas>
-            </div>
-          </div>
-          <div class="glass section-card">
-            <div class="section-header">
-              <div class="section-title"><span class="icon">📈</span> Public Mood Timeline</div>
-            </div>
-            <div class="chart-container">
-              <canvas id="timelineLineChart"></canvas>
-            </div>
-          </div>
-        </div>
-
-        <!-- AI Insights Cards -->
-        <div class="glass section-card mb-4 animate-in">
-          <div class="section-header">
-            <div class="section-title"><span class="icon">💡</span> AI-Generated Opinion Insights</div>
-          </div>
-          <div class="insights-grid" id="insightsGrid">
-            <!-- Dynamic insight cards -->
-          </div>
-        </div>
-
-        <!-- Word Cloud -->
-        <div class="glass section-card mb-4">
-          <div class="section-header">
-            <div class="section-title"><span class="icon">☁️</span> Viral Keyword Cloud</div>
-          </div>
-          <div class="word-cloud" id="wordCloud">
-            <!-- Dynamic words -->
-          </div>
-        </div>
-
-        <!-- Live Comments Intelligence Table -->
-        <div class="glass section-card mb-4">
-          <div class="section-header">
-            <div class="section-title"><span class="icon">💬</span> Live Opinion Feed</div>
-          </div>
-          <div class="filter-bar">
-            <input type="text" id="commentSearch" class="form-control" placeholder="Search comments..." oninput="filterComments()">
-            <button class="filter-chip active" id="chipAll" onclick="setCommentFilter('')">All Comments</button>
-            <button class="filter-chip" id="chipPositive" onclick="setCommentFilter('positive')">Positive</button>
-            <button class="filter-chip" id="chipNegative" onclick="setCommentFilter('negative')">Negative</button>
-            <button class="filter-chip" id="chipNeutral" onclick="setCommentFilter('neutral')">Neutral</button>
-          </div>
-          <div class="table-wrapper">
-            <table class="comments-table">
-              <thead>
-                <tr>
-                  <th>Comment</th>
-                  <th>Mood Label</th>
-                  <th style="text-align: right;">Polarity Score</th>
-                </tr>
-              </thead>
-              <tbody id="commentsTableBody">
-                <!-- Dynamically filled -->
-              </tbody>
-            </table>
-          </div>
-          <div class="pagination" id="commentsPagination">
-            <!-- Dynamically populated -->
-          </div>
-        </div>
-      </div>
-
-      <!-- Initial Empty State -->
-      <div id="dashboardEmptyState" class="glass section-card empty-state animate-in">
-        <div class="e-icon">🔍</div>
-        <h3>No Topic Loaded</h3>
-        <p>Type a topic above or select one of the trending topics to check the current public mood.</p>
-      </div>
-
-      <!-- Loading State (Overlay Skeleton) -->
-      <div id="dashboardLoadingState" class="glass section-card loading-overlay hidden">
-        <div class="spinner"></div>
-        <h3>Gathering Public Opinions...</h3>
-        <p>Crawling social platforms, analyzing sentiments, and generating AI insights.</p>
-      </div>
-    </main>
+    <h1 class="splash-title">Hive</h1>
+    <p class="splash-subtitle">AI Sentiment Analysis Platform</p>
   </div>
+</div>
 
-  <div class="toast-container" id="toastContainer"></div>
+<nav class="navbar">
+  <a href="/dashboard" class="navbar-brand hive-brand">
+    <div class="hive-logo">
+      <div class="hive-left"></div>
+      <div class="hive-right"></div>
+    </div>
+    <span class="hive-text">Hive</span>
+  </a>
 
-  <script src="/static/js/auth.js"></script>
-  <script src="/static/js/main.js"></script>
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      // Validate authentication
-      const token = checkAuth();
-      if (token) {
-        initDashboard();
-      }
-    });
-  </script>
+  <div class="navbar-nav">
+    <span class="username-badge" id="usernameBadge">User</span>
+    <button class="btn btn-outline" onclick="logout()">Logout</button>
+  </div>
+</nav>
+
+<div class="dashboard-layout">
+
+  <aside class="sidebar">
+    <div class="sidebar-section-label">Intelligence</div>
+
+    <a href="/dashboard" class="sidebar-link active">
+      <span class="s-icon">📊</span> Dashboard
+    </a>
+
+    <a href="/compare" class="sidebar-link">
+      <span class="s-icon">⚔️</span> Battle Mode
+    </a>
+
+    <a href="/youtube-analyzer" class="sidebar-link">
+      <span class="s-icon">▶️</span> YouTube Analyzer
+    </a>
+
+    <div class="sidebar-section-label">Recent Analyzed</div>
+    <div id="recentSidebarList"></div>
+  </aside>
+
+  <main class="main-content">
+
+    <section class="search-hero animate-in">
+      <h2 id="heroTitle">AI-Powered Sentiment Intelligence</h2>
+
+      <p id="heroDesc">
+        Track public opinion, emotional trends and engagement across social platforms in real time.
+      </p>
+
+      <div class="search-box voice-search-box">
+        <input
+          type="text"
+          id="topicSearchInput"
+          class="form-control"
+          placeholder="Search a topic (e.g. ChatGPT, iPhone 16, CSK)...">
+
+        <button type="button" class="voice-btn" id="voiceSearchBtn" onclick="startVoiceSearch()">
+          <i class="fas fa-microphone"></i>
+        </button>
+
+        <button type="button" class="lang-toggle-btn" id="langToggleBtn" onclick="toggleLanguage()">
+          தமிழ்
+        </button>
+
+        <button class="btn btn-primary btn-lg" id="analyzeBtn" onclick="performAnalysis()">
+          <span>Analyze</span>
+          <div class="spinner spinner-sm hidden" id="analyzeSpinner"></div>
+        </button>
+      </div>
+
+      <div class="trending-pills" id="trendingPills"></div>
+    </section>
+
+    <div id="resultsArea" class="hidden">
+
+      <div class="section-header mt-4 mb-4">
+        <div>
+          <h2 id="analyzedTopicTitle" class="dashboard-title">Topic Analysis</h2>
+
+          <p class="dashboard-subtitle" id="dashboardSubtitle">
+            Real-time AI powered public opinion overview.
+          </p>
+
+          <p class="dashboard-subtitle" id="lastUpdatedTime">
+            Last Updated: --
+          </p>
+        </div>
+
+        <span class="badge badge-positive" id="dominantMoodBadge">
+          😊 Positive
+        </span>
+      </div>
+
+      <div class="kpi-grid mb-4">
+        <div class="glass kpi-card positive animate-in">
+          <div class="kpi-icon">😊</div>
+          <div class="kpi-value" id="kpiPositive">--%</div>
+          <div class="kpi-label" id="labelPositive">Positive</div>
+        </div>
+
+        <div class="glass kpi-card negative animate-in">
+          <div class="kpi-icon">😡</div>
+          <div class="kpi-value" id="kpiNegative">--%</div>
+          <div class="kpi-label" id="labelNegative">Negative</div>
+        </div>
+
+        <div class="glass kpi-card neutral animate-in">
+          <div class="kpi-icon">😐</div>
+          <div class="kpi-value" id="kpiNeutral">--%</div>
+          <div class="kpi-label" id="labelNeutral">Neutral</div>
+        </div>
+
+        <div class="glass kpi-card virality animate-in">
+          <div class="kpi-icon">🔥</div>
+          <div class="kpi-value" id="kpiVirality">--</div>
+          <div class="kpi-label" id="labelVirality">Virality Score</div>
+        </div>
+
+        <div class="glass kpi-card engagement animate-in">
+          <div class="kpi-icon">⚡</div>
+          <div class="kpi-value" id="kpiEngagement">--%</div>
+          <div class="kpi-label" id="labelEngagement">Engagement</div>
+        </div>
+
+        <div class="glass kpi-card total animate-in">
+          <div class="kpi-icon">💬</div>
+          <div class="kpi-value" id="kpiTotal">--</div>
+          <div class="kpi-label" id="labelTotal">Total Posts</div>
+        </div>
+      </div>
+
+      <div class="premium-analytics-grid mb-4">
+        <div class="glass section-card premium-chart-card">
+          <div class="section-header">
+            <div class="section-title" id="sentimentDistributionTitle">
+              <span class="icon">📊</span> Sentiment Distribution
+            </div>
+          </div>
+          <div class="chart-container premium-chart-container">
+            <canvas id="sentimentPieChart"></canvas>
+          </div>
+        </div>
+
+        <div class="glass section-card premium-chart-card">
+          <div class="section-header">
+            <div class="section-title" id="sentimentTrendTitle">
+              <span class="icon">📈</span> Sentiment Trend
+            </div>
+          </div>
+          <div class="chart-container premium-chart-container">
+            <canvas id="timelineLineChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="mini-insight-grid mb-4">
+        <div class="glass mini-insight-card">
+          <div class="mini-icon">👥</div>
+          <div>
+            <h3 id="audienceMoodTitle">Audience Mood</h3>
+            <p id="miniAudienceMood">Analyzing...</p>
+          </div>
+        </div>
+
+        <div class="glass mini-insight-card">
+          <div class="mini-icon">⭐</div>
+          <div>
+            <h3 id="impactLevelTitle">Impact Level</h3>
+            <p id="miniImpactLevel">Calculating...</p>
+          </div>
+        </div>
+
+        <div class="glass mini-insight-card">
+          <div class="mini-icon">🚀</div>
+          <div>
+            <h3 id="growthSignalTitle">Growth Signal</h3>
+            <p id="miniGrowthSignal">Tracking...</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass section-card mb-4 animate-in">
+        <div class="section-header">
+          <div class="section-title" id="aiInsightsTitle">
+            <span class="icon">💡</span> AI-Generated Opinion Insights
+          </div>
+
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <button type="button" class="btn btn-outline" onclick="readAnalysis()">🔊 Read Analysis</button>
+            <button type="button" class="btn btn-outline" onclick="stopReading()">⏹ Stop</button>
+          </div>
+        </div>
+
+        <div class="insights-grid" id="insightsGrid"></div>
+      </div>
+
+      <div class="glass section-card mb-4">
+        <div class="section-header">
+          <div class="section-title" id="keywordCloudTitle">
+            <span class="icon">☁️</span> Viral Keyword Cloud
+          </div>
+        </div>
+        <div class="word-cloud" id="wordCloud"></div>
+      </div>
+
+      <div class="glass section-card mb-4">
+        <div class="section-header">
+          <div class="section-title" id="opinionFeedTitle">
+            <span class="icon">💬</span> Live Opinion Feed
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <input type="text" id="commentSearch" class="form-control" placeholder="Search comments..." oninput="filterComments()">
+
+          <button class="filter-chip active" id="chipAll" onclick="setCommentFilter('')">All Comments</button>
+          <button class="filter-chip" id="chipPositive" onclick="setCommentFilter('positive')">Positive</button>
+          <button class="filter-chip" id="chipNegative" onclick="setCommentFilter('negative')">Negative</button>
+          <button class="filter-chip" id="chipNeutral" onclick="setCommentFilter('neutral')">Neutral</button>
+        </div>
+
+        <div class="table-wrapper">
+          <table class="comments-table">
+            <thead>
+              <tr>
+                <th id="tableComment">Comment</th>
+                <th id="tableMood">Mood Label</th>
+                <th id="tableScore" style="text-align: right;">Polarity Score</th>
+              </tr>
+            </thead>
+            <tbody id="commentsTableBody"></tbody>
+          </table>
+        </div>
+
+        <div class="pagination" id="commentsPagination"></div>
+      </div>
+
+    </div>
+
+    <div id="dashboardEmptyState" class="glass section-card empty-state animate-in">
+      <div class="empty-icon">
+        <i class="fas fa-chart-bar"></i>
+      </div>
+      <h3 id="emptyTitle">Start Your First Analysis</h3>
+      <p id="emptyDesc">Search any brand, product or topic to discover public sentiment and trends.</p>
+    </div>
+
+    <div id="dashboardLoadingState" class="glass section-card loading-overlay hidden">
+      <div class="spinner"></div>
+      <h3 id="loadingTitle">Gathering Public Opinions...</h3>
+      <p id="loadingDesc">Crawling social platforms, analyzing sentiments, and generating AI insights.</p>
+    </div>
+
+  </main>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="/static/js/auth.js"></script>
+<script src="/static/js/main.js"></script>
+
+<script>
+let currentLang = "en";
+
+const translations = {
+  en: {
+    heroTitle: "AI-Powered Sentiment Intelligence",
+    heroDesc: "Track public opinion, emotional trends and engagement across social platforms in real time.",
+    placeholder: "Search a topic (e.g. ChatGPT, iPhone 16, CSK)...",
+    analyze: "Analyze",
+    langBtn: "தமிழ்",
+    topicAnalysis: "Topic Analysis",
+    dashboardSubtitle: "Real-time AI powered public opinion overview.",
+    lastUpdated: "Last Updated",
+    positive: "Positive",
+    negative: "Negative",
+    neutral: "Neutral",
+    virality: "Virality Score",
+    engagement: "Engagement",
+    total: "Total Posts",
+    sentimentDistribution: "Sentiment Distribution",
+    sentimentTrend: "Sentiment Trend",
+    audienceMood: "Audience Mood",
+    impactLevel: "Impact Level",
+    growthSignal: "Growth Signal",
+    analyzing: "Analyzing...",
+    calculating: "Calculating...",
+    tracking: "Tracking...",
+    aiInsights: "AI-Generated Opinion Insights",
+    keywordCloud: "Viral Keyword Cloud",
+    opinionFeed: "Live Opinion Feed",
+    searchComments: "Search comments...",
+    allComments: "All Comments",
+    comment: "Comment",
+    mood: "Mood Label",
+    score: "Polarity Score",
+    emptyTitle: "Start Your First Analysis",
+    emptyDesc: "Search any brand, product or topic to discover public sentiment and trends.",
+    loadingTitle: "Gathering Public Opinions...",
+    loadingDesc: "Crawling social platforms, analyzing sentiments, and generating AI insights."
+  },
+  ta: {
+    heroTitle: "AI அடிப்படையிலான உணர்வு பகுப்பாய்வு",
+    heroDesc: "சமூக வலைத்தளங்களில் மக்களின் கருத்து, உணர்வு மற்றும் ஈடுபாட்டை நேரடியாக கண்காணிக்கவும்.",
+    placeholder: "ஒரு தலைப்பை தேடுங்கள் (எ.கா. ChatGPT, iPhone 16, CSK)...",
+    analyze: "பகுப்பாய்வு",
+    langBtn: "English",
+    topicAnalysis: "தலைப்பு பகுப்பாய்வு",
+    dashboardSubtitle: "நேரடி AI அடிப்படையிலான பொதுமக்கள் கருத்து அறிக்கை.",
+    lastUpdated: "கடைசியாக புதுப்பித்தது",
+    positive: "நேர்மறை",
+    negative: "எதிர்மறை",
+    neutral: "நடுநிலை",
+    virality: "வைரல் மதிப்பு",
+    engagement: "ஈடுபாடு",
+    total: "மொத்த பதிவுகள்",
+    sentimentDistribution: "உணர்வு விநியோகம்",
+    sentimentTrend: "உணர்வு போக்கு",
+    audienceMood: "பார்வையாளர் மனநிலை",
+    impactLevel: "தாக்கம் நிலை",
+    growthSignal: "வளர்ச்சி அறிகுறி",
+    analyzing: "பகுப்பாய்வு செய்கிறது...",
+    calculating: "கணக்கிடுகிறது...",
+    tracking: "கண்காணிக்கிறது...",
+    aiInsights: "AI உருவாக்கிய கருத்து விளக்கம்",
+    keywordCloud: "வைரல் முக்கிய வார்த்தைகள்",
+    opinionFeed: "நேரடி கருத்து பதிவு",
+    searchComments: "கருத்துகளை தேடுங்கள்...",
+    allComments: "அனைத்து கருத்துகள்",
+    comment: "கருத்து",
+    mood: "மனநிலை",
+    score: "மதிப்பெண்",
+    emptyTitle: "உங்கள் முதல் பகுப்பாய்வை தொடங்குங்கள்",
+    emptyDesc: "பொது கருத்து மற்றும் போக்குகளை அறிய எந்த பிராண்ட், பொருள் அல்லது தலைப்பையும் தேடுங்கள்.",
+    loadingTitle: "பொது கருத்துகளை சேகரிக்கிறது...",
+    loadingDesc: "சமூக தளங்களை ஆய்வு செய்து, உணர்வுகளை பகுப்பாய்வு செய்து, AI விளக்கங்களை உருவாக்குகிறது."
+  }
+};
+
+function setText(id, text) {
+  const el = document.getElementById(id);
+  if (el) el.innerText = text;
+}
+
+function updateLastUpdatedTime() {
+  const t = translations[currentLang];
+  const time = new Date().toLocaleString();
+  setText("lastUpdatedTime", `${t.lastUpdated}: ${time}`);
+}
+
+function toggleLanguage() {
+  currentLang = currentLang === "en" ? "ta" : "en";
+  const t = translations[currentLang];
+
+  setText("heroTitle", t.heroTitle);
+  setText("heroDesc", t.heroDesc);
+  document.getElementById("topicSearchInput").placeholder = t.placeholder;
+  document.querySelector("#analyzeBtn span").innerText = t.analyze;
+  setText("langToggleBtn", t.langBtn);
+
+  setText("analyzedTopicTitle", t.topicAnalysis);
+  setText("dashboardSubtitle", t.dashboardSubtitle);
+  updateLastUpdatedTime();
+
+  setText("labelPositive", t.positive);
+  setText("labelNegative", t.negative);
+  setText("labelNeutral", t.neutral);
+  setText("labelVirality", t.virality);
+  setText("labelEngagement", t.engagement);
+  setText("labelTotal", t.total);
+
+  document.getElementById("sentimentDistributionTitle").innerHTML = `<span class="icon">📊</span> ${t.sentimentDistribution}`;
+  document.getElementById("sentimentTrendTitle").innerHTML = `<span class="icon">📈</span> ${t.sentimentTrend}`;
+
+  setText("audienceMoodTitle", t.audienceMood);
+  setText("impactLevelTitle", t.impactLevel);
+  setText("growthSignalTitle", t.growthSignal);
+  setText("miniAudienceMood", t.analyzing);
+  setText("miniImpactLevel", t.calculating);
+  setText("miniGrowthSignal", t.tracking);
+
+  document.getElementById("aiInsightsTitle").innerHTML = `<span class="icon">💡</span> ${t.aiInsights}`;
+  document.getElementById("keywordCloudTitle").innerHTML = `<span class="icon">☁️</span> ${t.keywordCloud}`;
+  document.getElementById("opinionFeedTitle").innerHTML = `<span class="icon">💬</span> ${t.opinionFeed}`;
+
+  document.getElementById("commentSearch").placeholder = t.searchComments;
+  setText("chipAll", t.allComments);
+  setText("chipPositive", t.positive);
+  setText("chipNegative", t.negative);
+  setText("chipNeutral", t.neutral);
+  setText("tableComment", t.comment);
+  setText("tableMood", t.mood);
+  setText("tableScore", t.score);
+  setText("emptyTitle", t.emptyTitle);
+  setText("emptyDesc", t.emptyDesc);
+  setText("loadingTitle", t.loadingTitle);
+  setText("loadingDesc", t.loadingDesc);
+}
+
+function startVoiceSearch() {
+  const input = document.getElementById("topicSearchInput");
+  const micBtn = document.getElementById("voiceSearchBtn");
+
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+  if (!SpeechRecognition) {
+    alert("Voice search is not supported in this browser. Use Chrome.");
+    return;
+  }
+
+  const recognition = new SpeechRecognition();
+  recognition.lang = currentLang === "ta" ? "ta-IN" : "en-IN";
+  recognition.interimResults = false;
+  recognition.maxAlternatives = 1;
+
+  micBtn.classList.add("listening");
+  micBtn.innerHTML = '<i class="fas fa-circle"></i>';
+
+  recognition.start();
+
+  recognition.onresult = function (event) {
+    input.value = event.results[0][0].transcript;
+    performAnalysis();
+    setTimeout(updateLastUpdatedTime, 1000);
+  };
+
+  recognition.onerror = function () {
+    alert("Voice not detected. Try again.");
+  };
+
+  recognition.onend = function () {
+    micBtn.classList.remove("listening");
+    micBtn.innerHTML = '<i class="fas fa-microphone"></i>';
+  };
+}
+
+function readAnalysis() {
+  const insights = document.getElementById("insightsGrid");
+
+  if (!insights || insights.innerText.trim() === "") {
+    alert("No analysis available to read.");
+    return;
+  }
+
+  speechSynthesis.cancel();
+
+  const speech = new SpeechSynthesisUtterance(insights.innerText);
+  speech.lang = currentLang === "ta" ? "ta-IN" : "en-US";
+  speech.rate = 1;
+  speech.pitch = 1;
+
+  speechSynthesis.speak(speech);
+}
+
+function stopReading() {
+  speechSynthesis.cancel();
+}
+
+const originalPerformAnalysis = window.performAnalysis;
+
+window.performAnalysis = async function () {
+  if (typeof originalPerformAnalysis === "function") {
+    await originalPerformAnalysis();
+  }
+  updateLastUpdatedTime();
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+  const token = checkAuth();
+
+  if (token) {
+    initDashboard();
+  }
+
+  updateLastUpdatedTime();
+});
+</script>
+
+<script>
+window.onload = function () {
+  setTimeout(() => {
+    const splash = document.getElementById("splash-screen");
+
+    if (splash) {
+      splash.style.opacity = "0";
+      splash.style.transition = "all 1s ease";
+
+      setTimeout(() => {
+        splash.style.display = "none";
+      }, 1000);
+    }
+  }, 2000);
+};
+</script>
+
 </body>
 </html>

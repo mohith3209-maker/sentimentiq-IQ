@@ -52,28 +52,12 @@
       background: linear-gradient(135deg, #4f5bd5, #962fbf, #d62976, #fa7e1e, #feda75);
     }
     
-    .twitter-card {
-      --p-color: #1da1f2;
-      --p-glow: rgba(29, 161, 242, 0.25);
-    }
-    .twitter-card::before {
-      background: linear-gradient(135deg, #1da1f2, #0d8ecf);
-    }
-    
     .youtube-card {
       --p-color: #ff0000;
       --p-glow: rgba(255, 0, 0, 0.25);
     }
     .youtube-card::before {
       background: linear-gradient(135deg, #ff0000, #cc0000);
-    }
-    
-    .reddit-card {
-      --p-color: #ff4500;
-      --p-glow: rgba(255, 69, 0, 0.25);
-    }
-    .reddit-card::before {
-      background: linear-gradient(135deg, #ff4500, #ff5700);
     }
 
     .platform-icon {
@@ -242,14 +226,6 @@
             <button class="btn btn-outline platform-btn" id="btnInstagram">Connect Account</button>
           </div>
 
-          <!-- Twitter/X -->
-          <div class="glass platform-card twitter-card" id="cardTwitter" onclick="openConnectModal('twitter')">
-            <div class="platform-icon">🐦</div>
-            <div class="platform-name">Twitter / X</div>
-            <div class="platform-status" id="statusTwitter">Not Connected</div>
-            <button class="btn btn-outline platform-btn" id="btnTwitter">Connect Account</button>
-          </div>
-
           <!-- YouTube -->
           <div class="glass platform-card youtube-card" id="cardYoutube" onclick="openConnectModal('youtube')">
             <div class="platform-icon">🎥</div>
@@ -258,13 +234,6 @@
             <button class="btn btn-outline platform-btn" id="btnYoutube">Connect Account</button>
           </div>
 
-          <!-- Reddit -->
-          <div class="glass platform-card reddit-card" id="cardReddit" onclick="openConnectModal('reddit')">
-            <div class="platform-icon">👽</div>
-            <div class="platform-name">Reddit</div>
-            <div class="platform-status" id="statusReddit">Not Connected</div>
-            <button class="btn btn-outline platform-btn" id="btnReddit">Connect Account</button>
-          </div>
         </div>
       </section>
     </main>
